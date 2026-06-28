@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מתכונים באהבה - ספר המתכונים האישי שלי</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Bellefair&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-utensils logo-icon"></i>
+                <div class="logo-text">
+                    <h1>מתכונים באהבה</h1>
+                    <p>הפינה הקולינרית שלי</p>
+                </div>
+            </div>
+
+            <!-- Controls and Search -->
+            <div class="header-controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="חפשו מתכון..." aria-label="חפשו מתכון">
+                </div>
+                
+                <button id="addRecipeBtn" class="btn btn-primary" title="הוספת מתכון חדש">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>מתכון חדש</span>
+                </button>
+
+                <button id="themeToggle" class="btn btn-icon" title="שינוי מצב תצוגה" aria-label="שינוי מצב תצוגה">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h2>המקום שבו אהבה וטעמים נפגשים</h2>
+                <p>ברוכים הבאים לספר המתכונים הביתי שלי. כאן תמצאו את המתכונים הכי טובים שלי, מאפים ריחניים, תבשילים חמים וקינוחים מפנקים, שנולדו כולם מתוך אהבה גדולה למטבח.</p>
+            </div>
+        </section>
+
+        <!-- Main Layout -->
+        <main class="main-content">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-category="all">הכל</button>
+                <button class="filter-btn" data-category="אפייה"><i class="fa-solid fa-bread-slice"></i> אפייה</button>
+                <button class="filter-btn" data-category="בישול"><i class="fa-solid fa-pot-food"></i> בישול</button>
+                <button class="filter-btn" data-category="קינוחים"><i class="fa-solid fa-cake-candles"></i> קינוחים</button>
+                <button class="filter-btn" data-category="מהיר וקל"><i class="fa-solid fa-bolt"></i> מהיר וקל</button>
+            </div>
+
+            <!-- Recipe Grid -->
+            <div id="recipeGrid" class="recipe-grid">
+                <!-- Recipe Cards will be injected here via JavaScript -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <i class="fa-solid fa-cookie-bite empty-icon"></i>
+                <h3>לא מצאנו מתכונים מתאימים...</h3>
+                <p>נסו לחפש משהו אחר או הוסיפו מתכון חדש משלכם!</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>© 2026 מתכונים באהבה. נבנה עבורך ועבור בעלך עם המון אהבה למטבח ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content recipe-detail-content">
+            <button class="modal-close" id="closeRecipeModalBtn" aria-label="סגור חלון"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="recipe-detail-header" id="modalHeroImage" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=1000');">
+                <div class="recipe-detail-title-overlay">
+                    <span class="recipe-badge" id="modalCategory">קטגוריה</span>
+                    <h2 id="modalTitle">שם המתכון</h2>
+                </div>
+            </div>
+
+            <div class="recipe-detail-body">
+                <!-- Recipe Metadata Info -->
+                <div class="recipe-meta-grid">
+                    <div class="meta-item">
+                        <i class="fa-regular fa-clock"></i>
+                        <div>
+                            <span class="meta-label">זמן הכנה</span>
+                            <span class="meta-value" id="modalTime">45 דקות</span>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-gauge-simple-high"></i>
+                        <div>
+                            <span class="meta-label">רמת קושי</span>
+                            <span class="meta-value" id="modalDifficulty">קל</span>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-users"></i>
+                        <div>
+                            <span class="meta-label">מנות</span>
+                            <div class="servings-calculator">
+                                <button id="decreaseServings" class="servings-btn" aria-label="הפחת מנות"><i class="fa-solid fa-minus"></i></button>
+                                <span class="meta-value" id="modalServings">4</span>
+                                <button id="increaseServings" class="servings-btn" aria-label="הגדל מנות"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="recipe-description-text" id="modalDescription">תיאור קצר ומזמין של המנה כאן...</p>
+
+                <div class="recipe-ingredients-instructions">
+                    <!-- Ingredients Panel -->
+                    <div class="ingredients-panel">
+                        <h3><i class="fa-solid fa-list-check"></i> מצרכים</h3>
+                        <p class="helper-text">סמנו וי על הרכיבים שיש לכם במטבח:</p>
+                        <ul class="ingredients-list" id="modalIngredientsList">
+                            <!-- Injected by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Instructions Panel -->
+                    <div class="instructions-panel">
+                        <h3><i class="fa-solid fa-kitchen-set"></i> שלבי הכנה</h3>
+                        <ol class="instructions-list" id="modalInstructionsList">
+                            <!-- Injected by JS -->
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Recipe Modal -->
+    <div id="addRecipeModal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content add-recipe-content">
+            <button class="modal-close" id="closeAddRecipeModalBtn" aria-label="סגור חלון"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="add-recipe-header">
+                <h2><i class="fa-solid fa-circle-plus"></i> הוספת מתכון חדש לאתר</h2>
+                <p>מלאי את הפרטים כדי להוסיף את יצירת המופת הבאה שלך לספר המתכונים!</p>
+            </div>
+
+            <form id="addRecipeForm" class="add-recipe-form">
+                <div class="form-group">
+                    <label for="recipeTitle">שם המתכון *</label>
+                    <input type="text" id="recipeTitle" required placeholder="לדוגמה: החלה המפורסמת של שבת">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipeCategory">קטגוריה *</label>
+                        <select id="recipeCategory" required>
+                            <option value="" disabled selected>בחרו קטגוריה</option>
+                            <option value="אפייה">אפייה</option>
+                            <option value="בישול">בישול</option>
+                            <option value="קינוחים">קינוחים</option>
+                            <option value="מהיר וקל">מהיר וקל</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipeDifficulty">רמת קושי *</label>
+                        <select id="recipeDifficulty" required>
+                            <option value="קל">קל</option>
+                            <option value="בינוני">בינוני</option>
+                            <option value="קשה">קשה</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipeTime">זמן הכנה (בדקות) *</label>
+                        <input type="number" id="recipeTime" min="1" required placeholder="לדוגמה: 45">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipeServings">מספר מנות בסיס *</label>
+                        <input type="number" id="recipeServings" min="1" value="4" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeDescription">תיאור קצר ומזמין</label>
+                    <input type="text" id="recipeDescription" placeholder="לדוגמה: מאפה רך, זהוב וממכר שממלא את כל הבית בריח נפלא.">
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeImageUrl">קישור לתמונה (אופציונלי)</label>
+                    <input type="url" id="recipeImageUrl" placeholder="https://example.com/image.jpg">
+                    <span class="input-tip">אם תשאירו ריק, המערכת תבחר תמונת רקע יפה אוטומטית לפי הקטגוריה.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeIngredients">מצרכים (כתבו כל מצרך בשורה חדשה) *</label>
+                    <textarea id="recipeIngredients" rows="5" required placeholder="לדוגמה:
+1/2 קילוגרם קמח לבן
+1 כף שמרים יבשים
+3 כפות סוכר
+1 כוס מים פושרים
+1/4 כוס שמן
+1 כפית מלח"></textarea>
+                    <span class="input-tip">למחשבון המנות הדינמי: השתדלו להתחיל כל שורה במספר או שבר (לדוגמה: 1 כוס, 1/2 כפית, 2.5 כפות).</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipeInstructions">שלבי הכנה (כתבו כל שלב בשורה חדשה) *</label>
+                    <textarea id="recipeInstructions" rows="5" required placeholder="לדוגמה:
+בקערה גדולה מערבבים את הקמח, השמרים והסוכר.
+מוסיפים את המים והשמן ומתחילים ללוש.
+מוסיפים את המלח וממשיכים ללוש כ-10 דקות עד לקבלת בצק רך ואחיד.
+מכסים במגבת לחה ומתפיחים כשעה וחצי עד להכפלת הנפח.
+מעצבים לצורת חלה, מתפיחים שוב 30 דקות נוספות.
+אופים בתנור שחומם מראש ל-180 מעלות כ-25-30 דקות עד להזהבה יפה."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelAddRecipeBtn" class="btn btn-secondary">ביטול</button>
+                    <button type="submit" class="btn btn-primary">שמירת מתכון</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
